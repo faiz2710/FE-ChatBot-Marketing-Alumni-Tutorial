@@ -1,5 +1,12 @@
 # ALTO Admin — Chatbot Marketing Alumni Tutorial (Frontend)
 
+![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/tailwindcss-4-06B6D4?logo=tailwindcss&logoColor=white)
+![React Router](https://img.shields.io/badge/react_router-7-CA4245?logo=reactrouter&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/framer_motion-14-0055FF?logo=framer&logoColor=white)
+![Status](https://img.shields.io/badge/status-UI_only-orange)
+
 Dashboard admin untuk mengelola AI Chatbot WhatsApp milik **Alumni Tutorial (ALTO)**. Chatbot ini dipakai tim marketing untuk menjawab pertanyaan calon siswa secara otomatis: daftar program bimbel, promo musiman, FAQ, sampai link pendaftaran.
 
 Repo ini baru berisi **frontend / tampilan saja**. Semua data masih statis dan belum tersambung ke API, backend, maupun gateway WhatsApp asli.
