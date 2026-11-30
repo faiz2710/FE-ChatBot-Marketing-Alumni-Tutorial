@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
@@ -144,7 +145,7 @@ export function Modal({ open, onClose, title, subtitle, children, maxWidth = 'ma
     return () => window.removeEventListener('keydown', handleKey);
   }, [open, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -181,7 +182,8 @@ export function Modal({ open, onClose, title, subtitle, children, maxWidth = 'ma
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
@@ -195,7 +197,7 @@ export function Drawer({ open, onClose, title, subtitle, children }) {
     return () => window.removeEventListener('keydown', handleKey);
   }, [open, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end p-3 sm:p-5">
@@ -231,21 +233,62 @@ export function Drawer({ open, onClose, title, subtitle, children }) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
 export function EmptyState({ icon: Icon, title, description, action }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.25 }}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
       className="flex flex-col items-center justify-center text-center py-14 px-6"
     >
       {Icon && (
-        <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100/80">
-          <Icon className="w-6 h-6" />
+        <div className="relative flex items-center justify-center w-36 h-24 mb-4">
+          {/* Soft ambient halo */}
+          <motion.div
+            animate={{ scale: [0.92, 1.15, 0.92], opacity: [0.35, 0.65, 0.35] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute w-20 h-20 rounded-full bg-blue-200/45 blur-xl"
+          />
+
+          {/* Subtle floating ghost row pills (left & right) */}
+          <motion.div
+            animate={{ y: [0, -4, 0], x: [0, -2, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute left-1 top-4 w-11 h-7 rounded-xl bg-white/90 border border-blue-100/80 shadow-xs flex items-center gap-1 px-2"
+          >
+            <span className="w-2 h-2 rounded-full bg-blue-200" />
+            <span className="h-1.5 flex-1 rounded-full bg-slate-100" />
+          </motion.div>
+
+          <motion.div
+            animate={{ y: [0, 4, 0], x: [0, 2, 0] }}
+            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+            className="absolute right-1 bottom-3 w-12 h-7 rounded-xl bg-white/90 border border-blue-100/80 shadow-xs flex items-center gap-1 px-2"
+          >
+            <span className="h-1.5 flex-1 rounded-full bg-blue-100" />
+            <span className="w-2 h-2 rounded-full bg-sky-200" />
+          </motion.div>
+
+          {/* Expanding soft ring */}
+          <motion.span
+            animate={{ scale: [1, 1.45], opacity: [0.4, 0] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut' }}
+            className="absolute w-14 h-14 rounded-2xl border border-blue-300/60"
+          />
+
+          {/* Main floating icon card */}
+          <motion.div
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative z-10 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-white text-blue-600 flex items-center justify-center border border-blue-100 shadow-sm"
+          >
+            <Icon className="w-6 h-6" />
+          </motion.div>
         </div>
       )}
       <h4 className="text-base font-bold text-[#1E2455]">{title}</h4>

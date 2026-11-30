@@ -16,7 +16,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-gradient-to-br from-[#DCE8FF] via-[#F2F6FF] to-[#E6EEFF] flex items-center justify-center p-4 sm:p-6">
+    <div className="relative min-h-screen w-full overflow-x-clip flex items-center justify-center p-4 sm:p-6">
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-br from-[#DCE8FF] via-[#F2F6FF] to-[#E6EEFF]" />
       {/* Ambient Corner Glows */}
       <motion.div
         animate={{ scale: [1, 1.08, 1], opacity: [0.45, 0.65, 0.45] }}

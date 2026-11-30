@@ -39,7 +39,10 @@ export default function DashboardLayout() {
   } = useUiPreview();
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-gradient-to-br from-[#DCE8FF] via-[#F2F6FF] to-[#E6EEFF] p-3 sm:p-5 lg:p-7">
+    <div className="relative min-h-screen w-full overflow-x-clip p-3 sm:p-5 lg:p-7">
+      {/* Fixed Mesh Gradient Backdrop */}
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-br from-[#DCE8FF] via-[#F2F6FF] to-[#E6EEFF]" />
+
       {/* Subtle Ambient Corner Glows */}
       <motion.div
         animate={{ scale: [1, 1.06, 1], opacity: [0.45, 0.6, 0.45] }}
@@ -53,7 +56,7 @@ export default function DashboardLayout() {
       />
 
       {/* Outer Frosted Glass Container */}
-      <div className="relative z-10 mx-auto max-w-7xl min-h-[calc(100vh-2.5rem)] bg-white/40 backdrop-blur-xl border border-white/60 rounded-[32px] alto-shadow p-4 sm:p-6 lg:p-8 flex flex-col">
+      <div className="relative z-10 mx-auto max-w-7xl min-h-[calc(100vh-1.5rem)] sm:min-h-[calc(100vh-2.5rem)] lg:min-h-[calc(100vh-3.5rem)] bg-white/40 backdrop-blur-xl border border-white/60 rounded-[32px] alto-shadow p-4 sm:p-6 lg:p-8 flex flex-col">
         {/* Top Floating Navbar */}
         <header className="flex items-center justify-between gap-3 mb-7">
           {/* Left: Brand */}
